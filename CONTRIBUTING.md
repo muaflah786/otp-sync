@@ -32,4 +32,4 @@ Then load the `extension/` folder at `chrome://extensions` → **Load unpacked**
 
 ## Releasing (maintainers)
 1. Bump `version` in `extension/manifest.json` and `package.json`, and update `CHANGELOG.md`.
-2. `git tag vX.Y.Z && git push --tags`. The Release workflow builds and publishes the zip.
+2. Publish a release on GitHub with tag `vX.Y.Z` (or push the tag). The Release workflow builds the zip and attaches it.
