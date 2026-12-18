@@ -1,0 +1,32 @@
+name: 🔍 OTP not detected
+description: OTP Sync missed a code, or picked the wrong number
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Real message formats make OTP Sync better for everyone.
+        **⚠️ Change the digits and remove names / account numbers before pasting.**
+  - type: textarea
+    id: message
+    attributes:
+      label: The SMS (with digits changed)
+      placeholder: "Your XYZ verification code is 123456. Do not share it."
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Code that should be found
+      placeholder: "123456"
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What OTP Sync found instead (Settings → Test the code finder)
+      placeholder: "nothing / 2026 / …"
+  - type: input
+    id: country
+    attributes:
+      label: Country / language of the message
