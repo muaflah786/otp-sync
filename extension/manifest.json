@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "OTP Sync",
+  "version": "1.0.0",
+  "description": "OTPs from your phone, typed on your laptop. Detects the code in Google Messages for Web and fills it in for you.",
+  "permissions": ["storage", "notifications", "offscreen", "clipboardWrite", "scripting", "activeTab", "alarms"],
+  "host_permissions": ["https://messages.google.com/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://messages.google.com/*"],
+    "js": ["otp.js", "messages.js"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_popup": "popup.html", "default_title": "OTP Sync", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
+  "options_page": "options.html",
+  "commands": {
+    "fill-otp": { "suggested_key": { "default": "Alt+Shift+O" }, "description": "Fill the latest OTP into this page" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OTP Sync – Settings</title><link rel="stylesheet" href="style.css">
+<style>body{max-width:600px;margin:30px auto;padding:0 16px}</style></head>
+<body>
+  <h1>🔐 OTP Sync</h1>
+  <p class="muted">OTPs from your phone, typed on your laptop. No more picking up your phone to read a code.</p>
+
+  <div class="card">
+    <h2>Set up (one time, about 1 minute)</h2>
+    <ol>
+      <li>Your Android phone must use <b>Google Messages</b> as its SMS app (it's the default on most phones).</li>
+      <li>Click <button id="open" class="primary" style="padding:4px 10px">Open Google Messages for Web</button></li>
+      <li>On your phone, open Google Messages → tap your profile picture → <b>Device pairing</b> → scan the QR code shown on the laptop.</li>
+      <li>Turn on <b>"Remember this computer"</b> and keep that tab open (it opens as a small pinned tab).</li>
+    </ol>
+    <p id="connected" class="muted" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>When an OTP arrives</h2>
+    <label class="check"><input id="autoCopy" type="checkbox"> Copy it to the clipboard</label>
+    <label class="check"><input id="notify" type="checkbox"> Show a notification with the code</label>
+    <label class="check"><input id="autoFill" type="checkbox"> Fill it into the page I'm on automatically <span class="muted">(Chrome will ask permission to access websites, only used to type the code)</span></label>
+    <label class="check" style="align-items:center">Forget the code after
+      <select id="expireMinutes" style="width:auto"><option>2</option><option>5</option><option>10</option></select> minutes</label>
+    <p class="muted" style="margin:12px 0 0">⌨️ Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on any page to fill the latest code. Change it at <b>chrome://extensions/shortcuts</b>.</p>
+    <p id="saved" class="ok" style="margin:8px 0 0;min-height:21px"></p>
+  </div>
+
+  <div class="card">
+    <h2>Test the code finder</h2>
+    <p class="muted" style="margin-top:0">Paste any OTP message to see what OTP Sync would pick up.</p>
+    <textarea id="sample" rows="3" placeholder="e.g. 482913 is your Instagram code. Don't share it."></textarea>
+    <p id="result" style="margin:8px 0 0;font-weight:600"></p>
+  </div>
+
+  <div class="card">
+    <h2>🔒 Privacy</h2>
+    <ol class="muted">
+      <li>Everything happens <b>on your laptop</b>. OTP Sync has no server and sends nothing over the internet.</li>
+      <li>It only reads messages in the Google Messages tab, and only keeps the code itself, never the message text.</li>
+      <li>Codes are forgotten after a few minutes.</li>
+      <li>Open source: anyone can check the code on GitHub.</li>
+    </ol>
+  </div>
+  <script src="otp.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+ body{width:300px;padding:14px}
+ .code{font:700 34px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;text-align:center;margin:6px 0 2px;user-select:all}
+ .meta{text-align:center;font-size:12px}
+ .row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}
+ .conn{display:flex;align-items:center;gap:8px;font-size:13px}
+ .dot{width:10px;height:10px;border-radius:50%;background:#bbb;flex:none}.on .dot{background:#2e7d32}.off .dot{background:#d32f2f}
+ .full{width:100%;margin-top:8px} .msg{text-align:center;font-size:12px;min-height:16px;margin-top:6px}
+</style></head>
+<body>
+  <div id="otp" class="card" hidden>
+    <div id="source" class="meta muted"></div>
+    <div id="code" class="code"></div>
+    <div id="age" class="meta muted"></div>
+    <div class="row"><button id="copy">Copy</button><button id="fill" class="primary">Fill in</button></div>
+    <div id="msg" class="msg"></div>
+  </div>
+  <div id="waiting" class="card" hidden>
+    <b>Waiting for an OTP…</b>
+    <p class="muted" style="margin:4px 0 0">When an OTP SMS reaches your phone, it appears here and is copied for you.</p>
+  </div>
+  <div id="conn" class="card conn"><span class="dot"></span><span id="connText">Checking Google Messages…</span></div>
+  <button id="openMessages" class="full primary" hidden>Open Google Messages</button>
+  <button id="settings" class="full">Settings</button>
+  <p class="muted meta" style="margin-top:8px">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> fills the code</p>
+  <script src="popup.js"></script>
+</body>
+</html>
