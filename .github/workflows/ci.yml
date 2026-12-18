@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test & validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run code-finder tests
+        run: npm test
+
+      - name: Check JavaScript syntax
+        run: for f in extension/*.js; do node --check "$f"; done
+
+      - name: Validate manifest
+        run: node scripts/validate-manifest.js
+
+      - name: Make sure the extension never talks to the internet
+        run: |
+          if grep -nE "fetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource" extension/*.js; then
+            echo "::error::Network calls are not allowed in OTP Sync"; exit 1
+          fi
+
+      - name: Package extension
+        run: npm run package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: otp-sync-extension
+          path: dist/*.zip
